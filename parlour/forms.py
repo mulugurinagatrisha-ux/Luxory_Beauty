@@ -1,19 +1,24 @@
 from django import forms
-from .models import Booking, Contact
 from datetime import date, datetime
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import AuthenticationForm
+
+from .models import Booking, Contact
 class RegisterForm(forms.ModelForm):
 
     password1 = forms.CharField(
+        label="Password",
         widget=forms.PasswordInput(attrs={
-            "class": "form-control"
+            "class": "form-control",
+            "placeholder": "Enter Password"
         })
     )
 
     password2 = forms.CharField(
+        label="Confirm Password",
         widget=forms.PasswordInput(attrs={
-            "class": "form-control"
+            "class": "form-control",
+            "placeholder": "Confirm Password"
         })
     )
 
@@ -24,48 +29,53 @@ class RegisterForm(forms.ModelForm):
             "first_name",
             "username",
             "email",
-           
         ]
 
+        labels = {
+            "first_name": "Full Name",
+            "username": "Username",
+            "email": "Email Address",
+        }
+
         widgets = {
-
             "first_name": forms.TextInput(attrs={
-                "class": "form-control"
+                "class": "form-control",
+                "placeholder": "Enter Full Name"
             }),
-
             "username": forms.TextInput(attrs={
-                "class": "form-control"
+                "class": "form-control",
+                "placeholder": "Choose a Username"
             }),
-
             "email": forms.EmailInput(attrs={
-                "class": "form-control"
+                "class": "form-control",
+                "placeholder": "Enter Email Address"
             }),
-
         }
 
     def clean(self):
-
         cleaned = super().clean()
 
-        p1 = cleaned.get("password1")
-        p2 = cleaned.get("password2")
-
-        if p1 != p2:
-            raise forms.ValidationError(
-                "Passwords do not match."
-            )
+        if cleaned.get("password1") != cleaned.get("password2"):
+            raise forms.ValidationError("Passwords do not match.")
 
         return cleaned
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+    
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError(
+                "Username already exists."
+            )
+    
+        return username
 
     def save(self, commit=True):
-
         user = User.objects.create_user(
             username=self.cleaned_data["username"],
-            email=self.cleaned_data["email"],
             first_name=self.cleaned_data["first_name"],
-            password=self.cleaned_data["password1"]
+            email=self.cleaned_data["email"],
+            password=self.cleaned_data["password1"],
         )
-
         return user
 class BookingForm(forms.ModelForm):
 
@@ -206,6 +216,15 @@ class BookingForm(forms.ModelForm):
             )
 
         return phone
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+    
+        if User.objects.filter(email=email).exists():
+            raise forms.ValidationError(
+                "Email already registered."
+            )
+    
+        return email
 
 
 class ContactForm(forms.ModelForm):

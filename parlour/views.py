@@ -186,9 +186,6 @@ def register(request):
         if form.is_valid():
 
             form.save()
-
-            
-
             messages.success(
                 request,
                 "Registration completed successfully.please login."

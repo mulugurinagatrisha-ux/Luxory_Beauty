@@ -1,0 +1,1411 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Luxora Beauty Studio | Home{% endblock %}
+
+{% block content %}
+
+<!-- ===================================== -->
+<!-- HERO SECTION START -->
+<!-- ===================================== -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- Left Content -->
+
+            <div class="col-lg-6">
+
+                <span class="hero-tag">
+
+                    Welcome To Luxury Beauty Studio
+
+                </span>
+
+                <h1 class="hero-title mt-3">
+
+                    Enhance Your Beauty
+                    With Our
+                    Professional Experts
+
+                </h1>
+
+                <p class="hero-text mt-4">
+
+                    We provide premium beauty services including
+                    Hair Styling, Bridal Makeup, Facial Treatments,
+                    Spa Therapy, Nail Art and Skin Care using
+                    international quality products.
+
+                </p>
+
+                <div class="mt-5">
+
+                    <a href="{% url 'parlour:booking' %}"
+                       class="btn btn-warning btn-lg me-3">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        Book Appointment
+
+                    </a>
+
+                    <a href="{% url 'parlour:services' %}"
+                       class="btn btn-outline-dark btn-lg">
+
+                        Explore Services
+
+                    </a>
+
+                </div>
+
+                <!-- Hero Stats -->
+
+                <div class="row mt-5">
+
+                    <div class="col-4">
+
+                        <h2 class="fw-bold text-warning">
+
+                            1000+
+
+                        </h2>
+
+                        <p>
+
+                            Happy Clients
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h2 class="fw-bold text-warning">
+
+                            25+
+
+                        </h2>
+
+                        <p>
+
+                            Beauty Experts
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h2 class="fw-bold text-warning">
+
+                            10+
+
+                        </h2>
+
+                        <p>
+
+                            Years Experience
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Image -->
+
+            <div class="col-lg-6 text-center">
+
+                <img src="{% static 'images/image.png' %}"
+
+                     class="img-fluid image-image"
+
+                     alt="Beauty Parlour">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- HERO SECTION END -->
+<!-- ===================================== -->
+ <!-- ===================================== -->
+<!-- ABOUT SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- Left Image -->
+
+            <div class="col-lg-6 mb-4">
+
+                <img src="{% static 'images/about.jpg' %}"
+                     class="img-fluid rounded-4 shadow"
+                     alt="About Beauty Parlour">
+
+            </div>
+
+            <!-- Right Content -->
+
+            <div class="col-lg-6">
+
+                <span class="text-warning fw-bold">
+
+                    ABOUT US
+
+                </span>
+
+                <h2 class="display-5 fw-bold mt-3">
+
+                    Beauty Begins
+                    The Moment You
+                    Decide To Be Yourself
+
+                </h2>
+
+                <p class="text-muted mt-4">
+
+                    We are one of the leading beauty salons offering
+                    premium beauty treatments with certified beauty
+                    professionals. Our goal is to provide every client
+                    with a luxurious, relaxing and unforgettable
+                    experience.
+
+                </p>
+
+                <div class="row mt-4">
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="about-box">
+
+                            <i class="fa-solid fa-spa fa-2x text-warning mb-3"></i>
+
+                            <h5>
+
+                                Premium Products
+
+                            </h5>
+
+                            <p>
+
+                                International quality beauty products.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="about-box">
+
+                            <i class="fa-solid fa-user-check fa-2x text-warning mb-3"></i>
+
+                            <h5>
+
+                                Expert Staff
+
+                            </h5>
+
+                            <p>
+
+                                Certified beauty professionals.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="about-box">
+
+                            <i class="fa-solid fa-heart fa-2x text-warning mb-3"></i>
+
+                            <h5>
+
+                                Customer Satisfaction
+
+                            </h5>
+
+                            <p>
+
+                                Thousands of happy customers.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="about-box">
+
+                            <i class="fa-solid fa-award fa-2x text-warning mb-3"></i>
+
+                            <h5>
+
+                                Award Winning
+
+                            </h5>
+
+                            <p>
+
+                                Trusted beauty destination.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- ABOUT SECTION END -->
+<!-- ===================================== -->
+
+
+
+
+
+<!-- ===================================== -->
+<!-- WHY CHOOSE US -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+
+                Why Choose Us
+
+            </h2>
+
+            <p class="text-muted">
+
+                We provide quality beauty services with complete care.
+
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card why-card text-center h-100">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-scissors fa-3x text-warning mb-3"></i>
+
+                        <h5>
+
+                            Hair Styling
+
+                        </h5>
+
+                        <p>
+
+                            Trendy hairstyles with professional stylists.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card why-card text-center h-100">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-face-smile fa-3x text-warning mb-3"></i>
+
+                        <h5>
+
+                            Skin Care
+
+                        </h5>
+
+                        <p>
+
+                            Healthy glowing skin treatments.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card why-card text-center h-100">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-hand-sparkles fa-3x text-warning mb-3"></i>
+
+                        <h5>
+
+                            Spa Therapy
+
+                        </h5>
+
+                        <p>
+
+                            Relaxing spa sessions for complete refreshment.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="card why-card text-center h-100">
+
+                    <div class="card-body">
+
+                        <i class="fa-solid fa-gem fa-3x text-warning mb-3"></i>
+
+                        <h5>
+
+                            Bridal Makeup
+
+                        </h5>
+
+                        <p>
+
+                            Elegant bridal makeover packages.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- WHY CHOOSE US END -->
+<!-- ===================================== -->
+ <!-- ===================================== -->
+<!-- SERVICES SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5" id="services">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+                OUR SERVICES
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+                Premium Beauty Services
+            </h2>
+
+            <p class="text-muted">
+                Choose from our wide range of professional beauty treatments.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            {% for service in services %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card service-card h-100 shadow-sm">
+
+                    {% if service.image %}
+
+                    <img src="{{ service.image.url }}"
+                         class="card-img-top service-image"
+                         alt="{{ service.name }}">
+
+                    {% else %}
+
+                    <img src="{% static 'images/no-image.jpg' %}"
+                         class="card-img-top service-image"
+                         alt="No Image">
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h4 class="fw-bold">
+
+                            {{ service.name }}
+
+                        </h4>
+
+                        <p class="text-muted">
+
+                            {{ service.description|truncatewords:20 }}
+
+                        </p>
+
+                        <div class="d-flex justify-content-between mt-3">
+
+                            <h5 class="text-warning fw-bold">
+
+                                ₹{{ service.price }}
+
+                            </h5>
+
+                            <span>
+
+                                ⭐ {{ service.rating }}
+
+                            </span>
+
+                        </div>
+
+                        <p class="mt-2">
+
+                            <i class="fa-regular fa-clock text-warning"></i>
+
+                            {{ service.duration }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <a href="{% url 'parlour:services_detail' service.id %}"
+                           class="btn btn-outline-dark w-100 mb-2">
+
+                            View Details
+
+                        </a>
+
+                        <a href="{% url 'parlour:booking' %}"
+                           class="btn btn-warning w-100">
+
+                            Book Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+
+                <h4>No Services Available.</h4>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- SERVICES SECTION END -->
+<!-- ===================================== -->
+ <!-- ===================================== -->
+<!-- STATISTICS SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-warning">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-lg-3 col-6 mb-4">
+
+                <h1 class="display-4 fw-bold">
+
+                    1000+
+
+                </h1>
+
+                <p class="fw-semibold">
+
+                    Happy Clients
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+
+                <h1 class="display-4 fw-bold">
+
+                    25+
+
+                </h1>
+
+                <p class="fw-semibold">
+
+                    Beauty Experts
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+
+                <h1 class="display-4 fw-bold">
+
+                    10+
+
+                </h1>
+
+                <p class="fw-semibold">
+
+                    Years Experience
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-3 col-6 mb-4">
+
+                <h1 class="display-4 fw-bold">
+
+                    50+
+
+                </h1>
+
+                <p class="fw-semibold">
+
+                    Premium Services
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- STATISTICS SECTION END -->
+<!-- ===================================== -->
+
+
+
+
+
+<!-- ===================================== -->
+<!-- FEATURES START -->
+<!-- ===================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+
+                OUR FEATURES
+
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+
+                Why Customers Love Us
+
+            </h2>
+
+            <p class="text-muted">
+
+                Experience luxury beauty services with complete care.
+
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-user-doctor fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Professional Experts
+
+                    </h4>
+
+                    <p>
+
+                        Our certified professionals provide high-quality beauty treatments with years of experience.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-leaf fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Organic Products
+
+                    </h4>
+
+                    <p>
+
+                        We use premium branded and skin-friendly products for every customer.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-award fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Best Quality
+
+                    </h4>
+
+                    <p>
+
+                        We always focus on quality, hygiene, comfort and customer satisfaction.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-heart fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Customer Care
+
+                    </h4>
+
+                    <p>
+
+                        Friendly staff and personalized beauty consultations for every client.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-clock fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Flexible Timing
+
+                    </h4>
+
+                    <p>
+
+                        Book appointments at your convenient time with easy online booking.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-star fa-3x text-warning mb-4"></i>
+
+                    <h4>
+
+                        Trusted Salon
+
+                    </h4>
+
+                    <p>
+
+                        Thousands of satisfied customers trust our services every year.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FEATURES END -->
+<!-- ===================================== -->
+<!-- ===================================== -->
+<!-- GALLERY SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-light" id="gallery">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+                OUR GALLERY
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+                Beauty Transformation Gallery
+            </h2>
+
+            <p class="text-muted">
+                Explore some of our latest beauty and makeover works.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            {% for image in gallery %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="gallery-card">
+
+                    {% if image.image %}
+
+                    <img src="{{ image.image.url }}"
+                         class="img-fluid gallery-image"
+                         alt="{{ image.title }}">
+
+                    {% else %}
+
+                    <img src="{% static 'images/no-image.jpg' %}"
+                         class="img-fluid gallery-image"
+                         alt="No Image">
+
+                    {% endif %}
+
+                    <div class="gallery-overlay">
+
+                        <h5>{{ image.title }}</h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+
+                <h4>No Gallery Images Available</h4>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- GALLERY SECTION END -->
+<!-- ===================================== --> 
+<!-- ===================================== -->
+<!-- TESTIMONIAL SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+                TESTIMONIALS
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+                What Our Customers Say
+            </h2>
+
+            <p class="text-muted">
+                Real reviews from our happy clients.
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            {% for testimonial in testimonials %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="text-center">
+
+                        {% if testimonial.image %}
+
+                        <img src="{{ testimonial.image.url }}"
+                             class="testimonial-image"
+                             alt="{{ testimonial.customer_name }}">
+
+                        {% else %}
+
+                        <img src="{% static 'images/user.png' %}"
+                             class="testimonial-image"
+                             alt="User">
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="text-center mt-3">
+
+                        <h5 class="fw-bold">
+
+                            {{ testimonial.customer_name }}
+
+                        </h5>
+
+                        <small class="text-muted">
+
+                            {{ testimonial.profession }}
+
+                        </small>
+
+                    </div>
+
+                    <div class="text-warning text-center mt-3">
+
+                        {% for i in "12345" %}
+
+                            {% if forloop.counter <= testimonial.rating %}
+
+                                <i class="fa-solid fa-star"></i>
+
+                            {% else %}
+
+                                <i class="fa-regular fa-star"></i>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <p class="text-muted mt-4 text-center">
+
+                        "{{ testimonial.review }}"
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+
+                <h4>No Testimonials Available</h4>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- TESTIMONIAL SECTION END -->
+<!-- ===================================== --> 
+<!-- ===================================== -->
+<!-- BOOKING CTA START -->
+<!-- ===================================== -->
+
+<section class="premium-cta py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h2 class="fw-bold text-dark">
+
+                    Ready For Your Beauty Transformation?
+
+                </h2>
+
+                <p class="lead text-dark">
+
+                    Book your appointment today and let our beauty experts
+                    make you look more confident and beautiful.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="{% url 'parlour:booking' %}"
+                   class="btn btn-dark btn-lg">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Book Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- BOOKING CTA END -->
+<!-- ===================================== -->
+
+
+
+
+
+<!-- ===================================== -->
+<!-- CONTACT SECTION START -->
+<!-- ===================================== -->
+
+<section class="py-5" id="contact">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+
+                CONTACT US
+
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+
+                Get In Touch
+
+            </h2>
+
+            <p class="text-muted">
+
+                We'd love to hear from you. Send us your message.
+
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <!-- Contact Form -->
+
+            <div class="col-lg-7">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-4">
+
+                        <form method="POST"
+                              action="{% url 'parlour:contact' %}">
+
+                            {% csrf_token %}
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+
+                                        Full Name
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        class="form-control"
+                                        required>
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+
+                                        Email
+
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        class="form-control"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+
+                                    Subject
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+
+                                    Message
+
+                                </label>
+
+                                <textarea
+                                    class="form-control"
+                                    rows="6"
+                                    name="message"
+                                    required></textarea>
+
+                            </div>
+
+                            <button class="btn btn-warning btn-lg">
+
+                                Send Message
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Contact Info -->
+
+            <div class="col-lg-5">
+
+                <div class="card border-0 shadow h-100">
+
+                    <div class="card-body p-4">
+
+                        <h3 class="mb-4">
+
+                            Contact Information
+
+                        </h3>
+
+                        <p>
+
+                            <i class="fa-solid fa-location-dot text-warning me-3"></i>
+
+                            Hyderabad, Telangana, India
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-phone text-warning me-3"></i>
+
+                            +91 9876543210
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-envelope text-warning me-3"></i>
+
+                            beauty@example.com
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-clock text-warning me-3"></i>
+
+                            Monday - Sunday
+
+                            <br>
+
+                            9:00 AM - 9:00 PM
+
+                        </p>
+
+                        <hr>
+
+                        <h5>
+
+                            Follow Us
+
+                        </h5>
+
+                        <div class="mt-3">
+
+                            <a href="#" class="btn btn-outline-dark me-2">
+
+                                <i class="fab fa-facebook-f"></i>
+
+                            </a>
+
+                            <a href="#" class="btn btn-outline-dark me-2">
+
+                                <i class="fab fa-instagram"></i>
+
+                            </a>
+
+                            <a href="#" class="btn btn-outline-dark me-2">
+
+                                <i class="fab fa-youtube"></i>
+
+                            </a>
+
+                            <a href="#" class="btn btn-outline-dark">
+
+                                <i class="fab fa-whatsapp"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CONTACT SECTION END -->
+<!-- ===================================== --> 
+<!-- ===================================== -->
+<!-- GOOGLE MAP START -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="text-warning fw-bold">
+
+                FIND US
+
+            </span>
+
+            <h2 class="display-5 fw-bold mt-2">
+
+                Visit Our Beauty Parlour
+
+            </h2>
+
+            <p class="text-muted">
+
+                We'd love to welcome you to our salon.
+
+            </p>
+
+        </div>
+
+        <div class="ratio ratio-21x9 shadow rounded overflow-hidden">
+
+            <iframe
+                src="https://www.google.com/maps?q=Hyderabad&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- GOOGLE MAP END -->
+<!-- ===================================== -->
+
+
+
+
+
+<!-- ===================================== -->
+<!-- NEWSLETTER START -->
+<!-- ===================================== -->
+
+<section class="newsletter-section py-5 text-white">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h2 class="fw-bold">
+
+                    Subscribe To Our Newsletter
+
+                </h2>
+
+                <p>
+
+                    Get updates about offers, discounts and beauty tips.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <form class="row g-2">
+
+                    <div class="col-md-8">
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            placeholder="Enter Your Email">
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <button
+                            class="btn btn-warning w-100">
+
+                            Subscribe
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- NEWSLETTER END -->
+<!-- ===================================== -->
+
+{% endblock %} 

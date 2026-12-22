@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ service.name }} | Beauty Parlour
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- PAGE HEADER -->
+<!-- ========================= -->
+
+<section class="service-detail-banner">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <h1>{{ service.name }}</h1>
+
+            <p>
+
+                Professional Beauty Treatment
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- ========================= -->
+<!-- SERVICE DETAILS -->
+<!-- ========================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- Image -->
+
+            <div class="col-lg-6">
+
+                {% if service.image %}
+
+                <img
+                    src="{{ service.image.url }}"
+                    class="img-fluid rounded shadow"
+                    alt="{{ service.name }}">
+
+                {% else %}
+
+                <img
+                    src="{% static 'images/no-image.jpg' %}"
+                    class="img-fluid rounded shadow"
+                    alt="No Image">
+
+                {% endif %}
+
+            </div>
+
+            <!-- Details -->
+
+            <div class="col-lg-6">
+
+                <h2 class="fw-bold">
+
+                    {{ service.name }}
+
+                </h2>
+
+                <hr>
+
+                <h4 class="text-warning">
+
+                    ₹{{ service.price }}
+
+                </h4>
+
+                <p>
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    {{ service.duration }}
+
+                </p>
+
+                <div class="mb-3">
+
+                    {% for i in "12345" %}
+
+                        {% if forloop.counter <= service.rating %}
+
+                            <i class="fa-solid fa-star text-warning"></i>
+
+                        {% else %}
+
+                            <i class="fa-regular fa-star text-warning"></i>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                <p class="lead">
+
+                    {{ service.description }}
+
+                </p>
+
+                <div class="mt-4">
+
+                    <a
+                        href="{% url 'parlour:booking' %}"
+                        class="btn btn-warning btn-lg">
+
+                        Book Appointment
+
+                    </a>
+
+                    <a
+                        href="{% url 'parlour:services' %}"
+                        class="btn btn-outline-dark btn-lg">
+
+                        Back To Services
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- ========================= -->
+<!-- WHY THIS SERVICE -->
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2>
+
+                Why Choose This Service?
+
+            </h2>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-award fa-3x text-warning"></i>
+
+                    <h4 class="mt-3">
+
+                        Premium Quality
+
+                    </h4>
+
+                    <p>
+
+                        We use premium branded beauty products.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-user-doctor fa-3x text-warning"></i>
+
+                    <h4 class="mt-3">
+
+                        Expert Beauticians
+
+                    </h4>
+
+                    <p>
+
+                        Experienced professionals with modern techniques.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="feature-box">
+
+                    <i class="fa-solid fa-heart fa-3x text-warning"></i>
+
+                    <h4 class="mt-3">
+
+                        Customer Satisfaction
+
+                    </h4>
+
+                    <p>
+
+                        Thousands of happy customers trust our services.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

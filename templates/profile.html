@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+My Profile | Beauty Parlour
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================================== -->
+<!-- PROFILE HEADER -->
+<!-- ===================================== -->
+
+<section class="bg-light py-5">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- LEFT PROFILE CARD -->
+
+            <div class="col-lg-4 mb-4">
+
+                <div class="card border-0 shadow-lg profile-card">
+
+                    <div class="card-body text-center p-5">
+
+                        <img
+                            src="https://ui-avatars.com/api/?name={{ request.user.first_name|default:request.user.username }}&background=FFC107&color=000&size=180"
+                            class="rounded-circle shadow mb-4"
+                            width="170"
+                            height="170">
+
+                        <h3 class="fw-bold">
+
+                            {% if request.user.first_name %}
+
+                                {{ request.user.first_name }}
+
+                            {% else %}
+
+                                {{ request.user.username }}
+
+                            {% endif %}
+
+                        </h3>
+
+                        <p class="text-muted mb-2">
+
+                            {{ request.user.email }}
+
+                        </p>
+
+                        <hr>
+
+                        <div class="text-start">
+
+                            <p>
+
+                                <i class="fa-solid fa-user text-warning me-2"></i>
+
+                                <strong>Username :</strong>
+
+                                {{ request.user.username }}
+
+                            </p>
+
+                            <p>
+
+                                <i class="fa-solid fa-envelope text-warning me-2"></i>
+
+                                <strong>Email :</strong>
+
+                                {{ request.user.email }}
+
+                            </p>
+
+                            <p>
+
+                                <i class="fa-solid fa-calendar text-warning me-2"></i>
+
+                                <strong>Joined :</strong>
+
+                                {{ request.user.date_joined|date:"d M Y" }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <!-- RIGHT CONTENT -->
+
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-lg">
+
+                    <div class="card-header bg-warning">
+
+                        <h3 class="mb-0">
+
+                            Dashboard Overview
+
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <!-- TOTAL BOOKINGS -->
+
+                            <div class="col-md-6 col-xl-3 mb-4">
+
+                                <div class="card text-center border-0 shadow-sm stats-card">
+
+                                    <div class="card-body">
+
+                                        <i class="fa-solid fa-calendar-check fa-2x text-primary mb-3"></i>
+
+                                        <h2>
+
+                                            {{ total_bookings }}
+
+                                        </h2>
+
+                                        <p class="mb-0">
+
+                                            Total Bookings
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <!-- PENDING -->
+
+                            <div class="col-md-6 col-xl-3 mb-4">
+
+                                <div class="card text-center border-0 shadow-sm stats-card">
+
+                                    <div class="card-body">
+
+                                        <i class="fa-solid fa-clock fa-2x text-warning mb-3"></i>
+
+                                        <h2>
+
+                                            {{ pending }}
+
+                                        </h2>
+
+                                        <p class="mb-0">
+
+                                            Pending
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <!-- COMPLETED -->
+
+                            <div class="col-md-6 col-xl-3 mb-4">
+
+                                <div class="card text-center border-0 shadow-sm stats-card">
+
+                                    <div class="card-body">
+
+                                        <i class="fa-solid fa-circle-check fa-2x text-success mb-3"></i>
+
+                                        <h2>
+
+                                            {{ completed }}
+
+                                        </h2>
+
+                                        <p class="mb-0">
+
+                                            Completed
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <!-- CANCELLED -->
+
+                            <div class="col-md-6 col-xl-3 mb-4">
+
+                                <div class="card text-center border-0 shadow-sm stats-card">
+
+                                    <div class="card-body">
+
+                                        <i class="fa-solid fa-circle-xmark fa-2x text-danger mb-3"></i>
+
+                                        <h2>
+
+                                            {{ cancelled }}
+
+                                        </h2>
+
+                                        <p class="mb-0">
+
+                                            Cancelled
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4 class="fw-bold">
+
+                            My Booking History
+
+                        </h4>
+                                                {% if bookings %}
+
+                        <div class="table-responsive mt-4">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead class="table-dark">
+
+                                    <tr>
+
+                                        <th>#</th>
+
+                                        <th>Service</th>
+
+                                        <th>Date</th>
+
+                                        <th>Time</th>
+
+                                        <th>Status</th>
+
+                                        <th>Action</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for booking in bookings %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            {{ forloop.counter }}
+
+                                        </td>
+
+                                        <td>
+
+                                            <strong>
+
+                                                {{ booking.services.name }}
+
+                                            </strong>
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ booking.booking_date|date:"d M Y" }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ booking.booking_time|time:"h:i A" }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if booking.status == "Pending" %}
+
+                                                <span class="badge bg-warning text-dark px-3 py-2">
+
+                                                    Pending
+
+                                                </span>
+
+                                            {% elif booking.status == "Confirmed" %}
+
+                                                <span class="badge bg-primary px-3 py-2">
+
+                                                    Confirmed
+
+                                                </span>
+
+                                            {% elif booking.status == "Completed" %}
+
+                                                <span class="badge bg-success px-3 py-2">
+
+                                                    Completed
+
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge bg-danger px-3 py-2">
+
+                                                    Cancelled
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if booking.status == "Pending" or booking.status == "Confirmed" %}
+
+                                            <a
+                                                href="{% url 'parlour:cancel_booking' booking.id %}"
+                                                class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Are you sure you want to cancel this booking?');">
+
+                                                <i class="fa-solid fa-xmark"></i>
+
+                                                Cancel
+
+                                            </a>
+
+                                            {% else %}
+
+                                            <span class="text-muted">
+
+                                                —
+
+                                            </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="text-center py-5">
+
+                            <i class="fa-solid fa-calendar-xmark fa-5x text-secondary mb-4"></i>
+
+                            <h3>
+
+                                No Bookings Found
+
+                            </h3>
+
+                            <p class="text-muted">
+
+                                You haven't booked any beauty service yet.
+
+                            </p>
+
+                            <a
+                                href="{% url 'parlour:services' %}"
+                                class="btn btn-warning btn-lg mt-3">
+
+                                <i class="fa-solid fa-spa me-2"></i>
+
+                                Explore Services
+
+                            </a>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

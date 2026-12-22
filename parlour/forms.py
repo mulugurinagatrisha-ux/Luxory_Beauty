@@ -1,9 +1,11 @@
-from django import forms
-from datetime import date, datetime
-from django.contrib.auth.models import User
-from django.contrib.auth.forms import AuthenticationForm
 
 from .models import Booking, Contact
+from datetime import date, datetime
+
+from django.contrib.auth.forms import AuthenticationForm
+from django import forms
+from django.contrib.auth.models import User
+
 class RegisterForm(forms.ModelForm):
 
     password1 = forms.CharField(
@@ -59,15 +61,6 @@ class RegisterForm(forms.ModelForm):
             raise forms.ValidationError("Passwords do not match.")
 
         return cleaned
-    def clean_username(self):
-        username = self.cleaned_data["username"]
-    
-        if User.objects.filter(username=username).exists():
-            raise forms.ValidationError(
-                "Username already exists."
-            )
-    
-        return username
 
     def save(self, commit=True):
         user = User.objects.create_user(
@@ -216,15 +209,6 @@ class BookingForm(forms.ModelForm):
             )
 
         return phone
-    def clean_email(self):
-        email = self.cleaned_data["email"]
-    
-        if User.objects.filter(email=email).exists():
-            raise forms.ValidationError(
-                "Email already registered."
-            )
-    
-        return email
 
 
 class ContactForm(forms.ModelForm):

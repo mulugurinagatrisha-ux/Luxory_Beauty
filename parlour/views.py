@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
+
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.mail import send_mail
 from django.conf import settings
@@ -186,6 +187,9 @@ def register(request):
         if form.is_valid():
 
             form.save()
+
+            
+
             messages.success(
                 request,
                 "Registration completed successfully.please login."

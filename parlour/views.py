@@ -66,9 +66,9 @@ def booking(request):
         
             booking.save()
             send_mail(
-    "Beauty Parlour Booking Confirmation",
-    f"""
-Hi {booking.name},
+                "Beauty Parlour Booking Confirmation",
+                f"""
+            Hi {booking.name},
 
 Your booking has been received successfully.
 

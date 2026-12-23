@@ -65,6 +65,7 @@ def booking(request):
                 booking.email = request.user.email
         
             booking.save()
+            
             send_mail(
                 "Beauty Parlour Booking Confirmation",
                 f"""
@@ -82,7 +83,7 @@ Thank you for choosing Beauty Parlour.
 """,
     settings.DEFAULT_FROM_EMAIL,
     [booking.email],
-    fail_silently=False,
+    fail_silently=True,
 )
  
         
@@ -137,7 +138,7 @@ def contact(request):
             """,
                 settings.DEFAULT_FROM_EMAIL,
                 [contact.email],
-                fail_silently=False,
+                fail_silently=True,
             )
 
             messages.success(
